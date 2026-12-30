@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiss-Civi Einbürgerung – Support & Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .lang-btn:hover:not(.active) {
+      color: #ffffff;
+    }
+    h1 { color: #ffffff; margin: 4px 0 8px; font-size: 1.65rem; line-height: 1.3; }
+    h2 {
+      color: #f87171;
+      margin-top: 28px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 6px;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .email-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .email-mask {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #b91c1c; }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-secondary:hover { background: #475569; }
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px 16px; }
+      .report-grid { grid-template-columns: 1fr; }
+    }
+    label.field {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    label.field span {
+      display: block;
+      margin-bottom: 4px;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f8fafc;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    textarea { resize: vertical; min-height: 78px; }
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .status-msg {
+      font-size: 0.82rem;
+      color: #34d399;
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 6px;
+      font-size: 0.84rem;
+    }
+    .nav-links a {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #cbd5e1;
+    }
+    .nav-links a:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-align: center;
+      border-top: 1px solid #334155;
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="badge">🇨🇭 Swiss-Civi Einbürgerung</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="de" type="button">DE</button>
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn" data-lang="it" type="button">IT</button>
+      </div>
+    </div>
+
+    <h1 data-i18n="title">Support &amp; Privacy Policy</h1>
+    <p data-i18n="subtitle">
+      Independent Swiss Naturalisation &amp; Civics Learning App for all 26 Cantons (DE / FR / IT with multilingual helper translations, 100% offline).
+    </p>
+
+    <div class="nav-links">
+      <a href="#support" data-i18n="navSupport">1. Support</a>
+      <a href="#report" data-i18n="navReport">2. Report an Error</a>
+      <a href="#privacy" data-i18n="navPrivacy">3. Privacy Policy</a>
+      <a href="#disclaimer" data-i18n="navDisclaimer">4. Disclaimer &amp; Sources</a>
+    </div>
+
+    <!-- 1. SUPPORT -->
+    <h2 id="support" data-i18n="hSupport">1. Support &amp; Contact</h2>
+    <div class="box">
+      <p data-i18n="supportIntro">
+        For technical support, questions, correction requests, or data deletion inquiries, please contact us by email:
+      </p>
+      <div class="email-row">
+        <strong data-i18n="emailLabel">Email:</strong>
+        <span id="email-display" class="email-mask">hama-o@••••••••</span>
+        <button id="toggle-email" class="btn" type="button" aria-label="Show email address">
+          <span id="eye-icon">👁️</span>
+          <span id="eye-text">Show Email</span>
+        </button>
+        <button id="copy-email" class="btn btn-secondary" type="button">
+          📋 <span data-i18n="copyBtn">Copy</span>
+        </button>
+        <span id="copy-email-status" class="status-msg"></span>
+      </div>
+      <p data-i18n="responseTime">We usually respond within 24–48 hours.</p>
+    </div>
+
+    <!-- 2. REPORT AN ERROR -->
+    <h2 id="report" data-i18n="hReport">2. Report an Error or Content Correction</h2>
+    <div class="box">
+      <p data-i18n="reportIntro">
+        Swiss federal, cantonal, and municipal details can change over time. If you spot a factual error, an outdated number, a translation issue, or a technical bug in Swiss-Civi Einbürgerung, please report it via email. You can use the quick helper below to prepare a pre-filled email:
+      </p>
+
+      <div class="report-grid">
+        <label class="field">
+          <span data-i18n="lblIssueType">Issue Type</span>
+          <select id="rep-type">
+            <option value="Question / Factual Error" data-i18n="optFact">Question / Factual Error</option>
+            <option value="Translation Issue" data-i18n="optTrans">Translation Issue</option>
+            <option value="Canton / Municipality Data" data-i18n="optCanton">Canton / Municipality Data</option>
+            <option value="App Bug / Technical Issue" data-i18n="optBug">App Bug / Technical Issue</option>
+            <option value="Suggestion / Feedback" data-i18n="optOther">Suggestion / Feedback</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="lblCanton">Canton / Scope (optional)</span>
+          <select id="rep-canton">
+            <option value="Federal / General">Federal / General (CH)</option>
+            <option value="AG">AG – Aargau</option>
+            <option value="AI">AI – Appenzell I.Rh.</option>
+            <option value="AR">AR – Appenzell A.Rh.</option>
+            <option value="BE">BE – Bern</option>
+            <option value="BL">BL – Basel-Landschaft</option>
+            <option value="BS">BS – Basel-Stadt</option>
+            <option value="FR">FR – Fribourg</option>
+            <option value="GE">GE – Genève</option>
+            <option value="GL">GL – Glarus</option>
+            <option value="GR">GR – Graubünden</option>
+            <option value="JU">JU – Jura</option>
+            <option value="LU">LU – Luzern</option>
+            <option value="NE">NE – Neuchâtel</option>
+            <option value="NW">NW – Nidwalden</option>
+            <option value="OW">OW – Obwalden</option>
+            <option value="SG">SG – St. Gallen</option>
+            <option value="SH">SH – Schaffhausen</option>
+            <option value="SO">SO – Solothurn</option>
+            <option value="SZ">SZ – Schwyz</option>
+            <option value="TG">TG – Thurgau</option>
+            <option value="TI">TI – Ticino</option>
+            <option value="UR">UR – Uri</option>
+            <option value="VD">VD – Vaud</option>
+            <option value="VS">VS – Valais</option>
+            <option value="ZG">ZG – Zug</option>
+            <option value="ZH">ZH – Zürich</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <label class="field">
+          <span data-i18n="lblRef">Question / Screen / Language (optional)</span>
+          <input id="rep-ref" type="text" placeholder="e.g. Quiz SZ, Question about Referendum, DE/AR" />
+        </label>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <label class="field">
+          <span data-i18n="lblDesc">Description of the error &amp; suggested correction</span>
+          <textarea id="rep-desc" placeholder="Please describe what seems incorrect and (if available) an official source..."></textarea>
+        </label>
+      </div>
+
+      <div class="report-actions">
+        <button id="send-report-btn" class="btn" type="button">
+          ✉️ <span data-i18n="btnSendReport">Open Email with Report</span>
+        </button>
+        <button id="copy-report-btn" class="btn btn-secondary" type="button">
+          📋 <span data-i18n="btnCopyReport">Copy Report Text</span>
+        </button>
+        <span id="report-status" class="status-msg"></span>
+      </div>
+    </div>
+
+    <!-- 3. PRIVACY POLICY -->
+    <h2 id="privacy" data-i18n="hPrivacy">3. Privacy Policy (Datenschutzerklärung)</h2>
+    <p><strong data-i18n="effectiveLabel">Effective date:</strong> <span data-i18n="effectiveDate">30 December 2026</span></p>
+    <p><strong data-i18n="controllerLabel">Developer / Data Controller:</strong> <span data-i18n="controllerVal">"MOHAMMAD OMAR", Switzerland (contact via the support email above).</span></p>
+
+    <ul id="privacy-list"></ul>
+
+    <!-- 4. LEGAL DISCLAIMER & OFFICIAL SOURCES -->
+    <h2 id="disclaimer" data-i18n="hDisclaimer">4. Legal Disclaimer &amp; Official Sources</h2>
+    <div class="box">
+      <p id="disclaimer-p1"></p>
+      <p id="disclaimer-p2"></p>
+      <ul>
+        <li><a href="https://www.fedlex.admin.ch/eli/cc/1999/404/en" target="_blank" rel="noopener">Fedlex – Federal Constitution of the Swiss Confederation (BV / Cst. / Cost.)</a></li>
+        <li><a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener">SEM – State Secretariat for Migration (Naturalisation Information)</a></li>
+        <li><a href="https://www.ch.ch" target="_blank" rel="noopener">ch.ch – Official Portal of the Swiss Authorities</a></li>
+        <li><a href="https://www.parlament.ch" target="_blank" rel="noopener">parlament.ch – The Swiss Parliament</a></li>
+        <li><a href="https://www.bfs.admin.ch" target="_blank" rel="noopener">BFS / OFS / UST – Federal Statistical Office</a></li>
+        <li><a href="https://www.admin.ch" target="_blank" rel="noopener">admin.ch – Portal of the Swiss Government</a></li>
+      </ul>
+    </div>
+
+    <footer>© 2026 Swiss-Civi Einbürgerung · <span data-i18n="footerNote">Independent Educational App (Not a Government App)</span></footer>
+  </div>
+
+  <script>
+    const u = "hama-o";
+    const d = ["outlook", "com"].join(".");
+    const getAddr = () => u + "@" + d;
+
+    const I18N = {
+      en: {
+        title: "Support & Privacy Policy",
+        subtitle: "Independent Swiss Naturalisation & Civics Learning App for all 26 Cantons (DE / FR / IT with multilingual helper translations, 100% offline).",
+        navSupport: "1. Support",
+        navReport: "2. Report an Error",
+        navPrivacy: "3. Privacy Policy",
+        navDisclaimer: "4. Disclaimer & Sources",
+        hSupport: "1. Support & Contact",
+        supportIntro: "For technical support, questions, correction requests, or data deletion inquiries, please contact us by email:",
+        emailLabel: "Email:",
+        showEmail: "Show Email",
+        hideEmail: "Hide",
+        copyBtn: "Copy",
+        copied: "Copied!",
+        responseTime: "We usually respond within 24–48 hours.",
+        hReport: "2. Report an Error or Content Correction",
+        reportIntro: "Swiss federal, cantonal, and municipal details can change over time. If you spot a factual error, an outdated figure, a translation issue, or a technical bug in Swiss-Civi Einbürgerung, please contact us via email. You can use the quick helper below to prepare a pre-filled email:",
+        lblIssueType: "Issue Type",
+        optFact: "Question / Factual Error",
+        optTrans: "Translation Issue",
+        optCanton: "Canton / Municipality Data",
+        optBug: "App Bug / Technical Issue",
+        optOther: "Suggestion / Feedback",
+        lblCanton: "Canton / Scope (optional)",
+        lblRef: "Question / Screen / Language (optional)",
+        refPh: "e.g. Quiz SZ, Question about Referendum, DE",
+        lblDesc: "Description of the error & suggested correction",
+        descPh: "Please describe what seems incorrect and (if available) an official source...",
+        btnSendReport: "Open Email with Report",
+        btnCopyReport: "Copy Report Text",
+        hPrivacy: "3. Privacy Policy",
+        effectiveLabel: "Effective date:",
+        effectiveDate: "30 December 2026",
+        controllerLabel: "Developer / Data Controller:",
+        controllerVal: "\"MOHAMMAD OMAR\", Switzerland (contact via the support email above).",
+        privacyItems: [
+          "<strong>Offline-First &amp; Zero Personal Data Collected:</strong> Swiss-Civi Einbürgerung works 100% offline and does not require registration or an account. Inside the app, we do not collect, transmit, sell, or share any personal data, location data, or device identifiers.",
+          "<strong>No Ads &amp; No Tracking:</strong> The app contains no advertising networks, no third-party analytics SDKs, and no user tracking. All learning content, schematic maps, and assets are stored locally inside the app.",
+          "<strong>Local Device Storage &amp; Deletion:</strong> Your learning progress, selected canton, language settings, and personal study notes (such as \"Meine Gemeinde-Karte\" and \"Bundesrat\" notes) are stored exclusively locally on your device. You can edit or delete them at any time in the app or remove all data by uninstalling the app. Optional device backups may be managed by Apple (iCloud) according to your device settings.",
+          "<strong>On-Device Speech (Text-to-Speech):</strong> Audio pronunciation uses your device’s built-in system speech engine. No audio or voice recordings are sent to external servers.",
+          "<strong>Support &amp; Error Report Emails:</strong> If you contact us by email (including via the error-report helper), we process your email address and message solely to respond and improve the app. Emails are deleted within 6 months, or immediately upon your request.",
+          "<strong>Swiss FADP (nDSG) &amp; GDPR Rights:</strong> Under the Swiss Federal Act on Data Protection (FADP) and GDPR, you have the right to request information about or deletion of any support correspondence you sent us by email.",
+          "<strong>No External Redirects in App &amp; Website Hosting:</strong> Official source links inside the app are provided as copy-only references so you remain in control. This support and privacy page is hosted on GitHub Pages; GitHub may log standard technical server data (such as IP addresses) when you visit this webpage."
+        ],
+        hDisclaimer: "4. Legal Disclaimer & Official Sources",
+        disc1: "<strong>Important Notice (No Government Affiliation):</strong> Swiss-Civi Einbürgerung is a completely independent educational application and is <strong>not affiliated with, endorsed by, or representing</strong> the Swiss Confederation, the State Secretariat for Migration (SEM), any Swiss canton, or any municipality (Gemeinde). The app does not provide official naturalisation exams or legal advice.",
+        disc2: "All practice questions, flashcards, oral interview prompts, explanations, and schematic offline maps were created independently for study purposes based on publicly accessible official Swiss sources. Naturalisation requirements, political officeholders, and municipal rules may change; always verify binding details with your local municipality or cantonal authority:",
+        footerNote: "Independent Educational App (Not a Government App)"
+      },
+      de: {
+        title: "Support & Datenschutzerklärung",
+        subtitle: "Unabhängige Schweizer Einbürgerungs-Lern-App für alle 26 Kantone (DE / FR / IT mit mehrsprachigen Lernhilfen, 100 % offline).",
+        navSupport: "1. Support",
+        navReport: "2. Fehler melden",
+        navPrivacy: "3. Datenschutz",
+        navDisclaimer: "4. Haftung & Quellen",
+        hSupport: "1. Support & Kontakt",
+        supportIntro: "Bei technischen Fragen, Korrekturhinweisen oder Löschanfragen kontaktiere uns bitte per E-Mail:",
+        emailLabel: "E-Mail:",
+        showEmail: "E-Mail anzeigen",
+        hideEmail: "Verbergen",
+        copyBtn: "Kopieren",
+        copied: "Kopiert!",
+        responseTime: "Wir antworten in der Regel innerhalb von 24–48 Stunden.",
+        hReport: "2. Fehler oder inhaltliche Korrektur melden",
+        reportIntro: "Angaben auf Bundes-, Kantons- und Gemeindeebene können sich ändern. Wenn du einen sachlichen Fehler, eine veraltete Zahl, einen Übersetzungsfehler oder einen technischen Fehler in Swiss-Civi Einbürgerung entdeckst, melde ihn uns bitte per E-Mail. Mit dem Formular unten kannst du direkt eine vorbereitete E-Mail öffnen:",
+        lblIssueType: "Art der Meldung",
+        optFact: "Frage / Sachlicher Fehler",
+        optTrans: "Übersetzungsfehler",
+        optCanton: "Kantons- / Gemeindedaten",
+        optBug: "Technischer Fehler / Bug",
+        optOther: "Vorschlag / Feedback",
+        lblCanton: "Kanton / Bereich (optional)",
+        lblRef: "Frage / Bildschirm / Sprache (optional)",
+        refPh: "z. B. Quiz SZ, Frage zum Referendum, DE",
+        lblDesc: "Beschreibung des Fehlers & Korrekturvorschlag",
+        descPh: "Bitte beschreibe kurz, was nicht stimmt, und nenne falls vorhanden eine offizielle Quelle...",
+        btnSendReport: "E-Mail mit Meldung öffnen",
+        btnCopyReport: "Meldungstext kopieren",
+        hPrivacy: "3. Datenschutzerklärung",
+        effectiveLabel: "Stand:",
+        effectiveDate: "30. Dezember 2026",
+        controllerLabel: "Entwickler / Verantwortlicher:",
+        controllerVal: "\"MOHAMMAD OMAR\", Schweiz (Kontakt über die oben angegebene Support-E-Mail).",
+        privacyItems: [
+          "<strong>100 % Offline &amp; keine Erhebung personenbezogener Daten:</strong> Swiss-Civi Einbürgerung funktioniert vollständig offline und benötigt kein Benutzerkonto. In der App werden keinerlei personenbezogene Daten, Standortdaten oder Gerätekennungen erhoben, übertragen, verkauft oder geteilt.",
+          "<strong>Keine Werbung &amp; kein Tracking:</strong> Die App enthält keine Werbenetzwerke, keine Analyse-SDKs von Drittanbietern und kein Nutzer-Tracking. Alle Inhalte, schematischen Karten und Ressourcen sind lokal in der App gespeichert.",
+          "<strong>Lokale Speicherung &amp; Löschung:</strong> Dein Lernfortschritt, der gewählte Kanton, Spracheinstellungen sowie eigene Notizen (z. B. «Meine Gemeinde-Karte» und «Bundesrat») werden ausschliesslich lokal auf deinem Gerät gespeichert. Du kannst sie jederzeit in der App ändern oder durch Deinstallation der App vollständig löschen. Optionale Geräte-Backups erfolgen gemäss deinen Systemeinstellungen über Apple (iCloud).",
+          "<strong>Sprachausgabe auf dem Gerät:</strong> Die Vorlesefunktion nutzt die integrierte Sprachausgabe deines Geräts. Es werden keine Audiodaten an externe Server gesendet.",
+          "<strong>Support- &amp; Fehlermeldungs-E-Mails:</strong> Wenn du uns per E-Mail kontaktierst, verwenden wir deine E-Mail-Adresse und Nachricht ausschliesslich zur Bearbeitung deines Anliegens. Support-E-Mails werden spätestens nach 6 Monaten oder auf deinen Wunsch hin sofort gelöscht.",
+          "<strong>Rechte nach Schweizer DSG (nDSG) &amp; DSGVO:</strong> Du hast jederzeit das Recht auf Auskunft über sowie Löschung von E-Mail-Korrespondenz, die du an uns gesendet hast.",
+          "<strong>Keine externen Weiterleitungen in der App &amp; Hosting:</strong> Offizielle Quellenlinks in der App stehen ausschliesslich zum Kopieren bereit. Diese Support- und Datenschutzseite wird über GitHub Pages gehostet; beim Aufruf dieser Webseite kann GitHub übliche technische Serverdaten (z. B. IP-Adresse) protokollieren."
+        ],
+        hDisclaimer: "4. Rechtlicher Hinweis & Offizielle Quellen",
+        disc1: "<strong>Wichtiger Hinweis (keine Behörden-App):</strong> Swiss-Civi Einbürgerung ist eine vollständig unabhängige Lern-App und steht in <strong>keiner Verbindung zur</strong> Schweizerischen Eidgenossenschaft, dem Staatssekretariat für Migration (SEM), einem Kanton oder einer Gemeinde. Die App ersetzt weder offizielle Prüfungen noch eine Rechtsberatung.",
+        disc2: "Alle Übungsfragen, Lernkarten, Gesprächsübungen, Erklärungen und schematischen Offline-Karten wurden eigenständig auf Basis öffentlich zugänglicher offizieller Schweizer Quellen erstellt. Einbürgerungsvoraussetzungen, Amtsträger und Gemeinderegeln können sich ändern; verbindliche Auskünfte erteilt immer deine Wohngemeinde oder kantonale Behörde:",
+        footerNote: "Unabhängige Lern-App (Keine offizielle Behörden-App)"
+      },
+      fr: {
+        title: "Support & Politique de confidentialité",
+        subtitle: "Application indépendante de préparation à la naturalisation suisse pour les 26 cantons (DE / FR / IT avec traductions d’aide, 100 % hors ligne).",
+        navSupport: "1. Support",
+        navReport: "2. Signaler une erreur",
+        navPrivacy: "3. Confidentialité",
+        navDisclaimer: "4. Mentions & Sources",
+        hSupport: "1. Support & Contact",
+        supportIntro: "Pour toute question technique, demande de correction ou suppression de correspondance, veuillez nous contacter par e-mail :",
+        emailLabel: "E-mail :",
+        showEmail: "Afficher l’e-mail",
+        hideEmail: "Masquer",
+        copyBtn: "Copier",
+        copied: "Copié !",
+        responseTime: "Nous répondons généralement sous 24 à 48 heures.",
+        hReport: "2. Signaler une erreur ou une correction",
+        reportIntro: "Les informations fédérales, cantonales et communales peuvent évoluer. Si vous repérez une erreur factuelle, un chiffre obsolète, une erreur de traduction ou un bug dans Swiss-Civi Einbürgerung, merci de nous le signaler par e-mail à l’aide de l’outil rapide ci-dessous :",
+        lblIssueType: "Type de signalement",
+        optFact: "Question / Erreur factuelle",
+        optTrans: "Erreur de traduction",
+        optCanton: "Données cantonales / communales",
+        optBug: "Bug technique",
+        optOther: "Suggestion / Retour",
+        lblCanton: "Canton / Domaine (facultatif)",
+        lblRef: "Question / Écran / Langue (facultatif)",
+        refPh: "p. ex. Quiz GE, question sur le référendum, FR",
+        lblDesc: "Description de l’erreur et correction proposée",
+        descPh: "Décrivez brièvement l’erreur et indiquez si possible une source officielle...",
+        btnSendReport: "Ouvrir l’e-mail prérempli",
+        btnCopyReport: "Copier le texte",
+        hPrivacy: "3. Politique de confidentialité",
+        effectiveLabel: "Date d’effet :",
+        effectiveDate: "30 décembre 2026",
+        controllerLabel: "Développeur / Responsable :",
+        controllerVal: "\"MOHAMMAD OMAR\", Suisse (contact via l’e-mail de support ci-dessus).",
+        privacyItems: [
+          "<strong>100 % hors ligne &amp; aucune donnée personnelle collectée :</strong> Swiss-Civi Einbürgerung fonctionne entièrement hors ligne et ne nécessite aucun compte. Dans l’application, nous ne collectons, ne transmettons, ne vendons ni ne partageons aucune donnée personnelle, de localisation ou identifiant d’appareil.",
+          "<strong>Aucune publicité &amp; aucun suivi :</strong> L’application ne contient aucun réseau publicitaire, aucun SDK d’analyse tiers et aucun pistage. Tous les contenus et cartes schématiques sont stockés localement.",
+          "<strong>Stockage local &amp; suppression :</strong> Votre progression, votre canton, vos réglages linguistiques et vos notes personnelles (« Ma commune », « Conseil fédéral ») sont enregistrés uniquement sur votre appareil. Vous pouvez les modifier ou les supprimer à tout moment, ou tout effacer en désinstallant l’application. Les sauvegardes facultatives sont gérées par Apple (iCloud) selon vos réglages.",
+          "<strong>Synthèse vocale locale :</strong> La lecture audio utilise le moteur vocal intégré à votre appareil. Aucun enregistrement n’est envoyé à des serveurs externes.",
+          "<strong>E-mails de support :</strong> Si vous nous écrivez par e-mail, votre adresse et votre message servent uniquement à vous répondre et à corriger l’application. Ils sont supprimés sous 6 mois ou immédiatement sur simple demande.",
+          "<strong>Droits selon la LPD suisse &amp; le RGPD :</strong> Vous pouvez demander à tout moment l’accès ou la suppression de vos échanges par e-mail.",
+          "<strong>Liens copiables uniquement &amp; hébergement :</strong> Les liens officiels dans l’application sont proposés uniquement en copie. Cette page est hébergée sur GitHub Pages, qui peut journaliser des données techniques standard (telles que l’adresse IP)."
+        ],
+        hDisclaimer: "4. Avis juridique & Sources officielles",
+        disc1: "<strong>Avis important (aucune affiliation gouvernementale) :</strong> Swiss-Civi Einbürgerung est une application éducative totalement indépendante et n’est <strong>ni affiliée à, ni approuvée par, ni représentative de</strong> la Confédération suisse, du Secrétariat d’État aux migrations (SEM), d’un canton ou d’une commune. Elle ne remplace pas un examen officiel ni un conseil juridique.",
+        disc2: "Toutes les questions, cartes mémoire, exercices oraux et cartes schématiques hors ligne ont été créés de manière indépendante à partir de sources officielles suisses publiques. Les conditions de naturalisation pouvant évoluer, vérifiez toujours les informations contraignantes auprès de votre commune ou de votre canton :",
+        footerNote: "Application éducative indépendante (non gouvernementale)"
+      },
+      it: {
+        title: "Supporto & Informativa sulla privacy",
+        subtitle: "App indipendente di preparazione alla naturalizzazione svizzera per tutti i 26 cantoni (DE / FR / IT con traduzioni di supporto, 100% offline).",
+        navSupport: "1. Supporto",
+        navReport: "2. Segnala errore",
+        navPrivacy: "3. Privacy",
+        navDisclaimer: "4. Avviso & Fonti",
+        hSupport: "1. Supporto e contatti",
+        supportIntro: "Per supporto tecnico, domande, segnalazioni o richieste di cancellazione, contattaci via e-mail:",
+        emailLabel: "E-mail:",
+        showEmail: "Mostra e-mail",
+        hideEmail: "Nascondi",
+        copyBtn: "Copia",
+        copied: "Copiato!",
+        responseTime: "Di norma rispondiamo entro 24–48 ore.",
+        hReport: "2. Segnala un errore o una correzione",
+        reportIntro: "Le informazioni federali, cantonali e comunali possono cambiare nel tempo. Se noti un errore fattuale, un dato non aggiornato, un errore di traduzione o un bug in Swiss-Civi Einbürgerung, segnalacelo via e-mail usando il modulo rapido qui sotto:",
+        lblIssueType: "Tipo di segnalazione",
+        optFact: "Domanda / Errore fattuale",
+        optTrans: "Errore di traduzione",
+        optCanton: "Dati cantonali / comunali",
+        optBug: "Bug tecnico",
+        optOther: "Suggerimento / Feedback",
+        lblCanton: "Cantone / Ambito (opzionale)",
+        lblRef: "Domanda / Schermata / Lingua (opzionale)",
+        refPh: "es. Quiz TI, domanda sul referendum, IT",
+        lblDesc: "Descrizione dell’errore e correzione suggerita",
+        descPh: "Descrivi brevemente cosa risulta errato e indica, se disponibile, una fonte ufficiale...",
+        btnSendReport: "Apri e-mail precompilata",
+        btnCopyReport: "Copia testo",
+        hPrivacy: "3. Informativa sulla privacy",
+        effectiveLabel: "Data di entrata in vigore:",
+        effectiveDate: "30 dicembre 2026",
+        controllerLabel: "Sviluppatore / Titolare:",
+        controllerVal: "\"MOHAMMAD OMAR\", Svizzera (contatto tramite l’e-mail di supporto sopra indicata).",
+        privacyItems: [
+          "<strong>100% offline &amp; nessun dato personale raccolto:</strong> Swiss-Civi Einbürgerung funziona completamente offline e non richiede alcun account. Nell’app non raccogliamo, trasmettiamo, vendiamo né condividiamo dati personali, dati di posizione o identificativi del dispositivo.",
+          "<strong>Nessuna pubblicità &amp; nessun tracciamento:</strong> L’app non contiene reti pubblicitarie, SDK di analisi di terze parti né sistemi di tracciamento. Tutti i contenuti e le mappe schematiche sono archiviati localmente.",
+          "<strong>Archiviazione locale &amp; cancellazione:</strong> I progressi di studio, il cantone scelto, la lingua e le note personali sono salvati esclusivamente sul tuo dispositivo. Puoi modificarli o cancellarli in qualsiasi momento oppure rimuovere tutto disinstallando l’app. Eventuali backup del dispositivo sono gestiti da Apple (iCloud) secondo le tue impostazioni.",
+          "<strong>Sintesi vocale sul dispositivo:</strong> La lettura vocale utilizza il motore di sistema integrato nel dispositivo. Nessun dato audio viene inviato a server esterni.",
+          "<strong>E-mail di supporto e segnalazioni:</strong> Se ci contatti via e-mail, utilizziamo il tuo indirizzo e messaggio solo per risponderti e migliorare l’app. Le e-mail vengono eliminate entro 6 mesi o immediatamente su tua richiesta.",
+          "<strong>Diritti secondo la LPD svizzera &amp; il GDPR:</strong> Puoi richiedere in qualsiasi momento informazioni o la cancellazione della corrispondenza inviata via e-mail.",
+          "<strong>Nessun reindirizzamento esterno &amp; hosting:</strong> I link ufficiali nell’app sono disponibili solo in modalità copia. Questa pagina è ospitata su GitHub Pages, che può registrare dati tecnici standard del server (come l’indirizzo IP)."
+        ],
+        hDisclaimer: "4. Avviso legale e fonti ufficiali",
+        disc1: "<strong>Avviso importante (nessuna affiliazione governativa):</strong> Swiss-Civi Einbürgerung è un’app educativa completamente indipendente e <strong>non è affiliata, approvata né rappresentativa della</strong> Confederazione Svizzera, della Segreteria di Stato della migrazione (SEM), di alcun cantone o comune. Non sostituisce esami ufficiali né consulenze legali.",
+        disc2: "Tutte le domande, flashcard, tracce orali, spiegazioni e mappe schematiche offline sono state create in modo indipendente sulla base di fonti ufficiali svizzere pubbliche. Poiché i requisiti di naturalizzazione possono variare, verifica sempre le informazioni vincolanti presso il tuo comune o cantone:",
+        footerNote: "App educativa indipendente (non governativa)"
+      }
+    };
+
+    let currentLang = "en";
+    let emailShown = false;
+
+    const emailDisplay = document.getElementById("email-display");
+    const toggleBtn = document.getElementById("toggle-email");
+    const eyeIcon = document.getElementById("eye-icon");
+    const eyeText = document.getElementById("eye-text");
+    const copyEmailBtn = document.getElementById("copy-email");
+    const copyEmailStatus = document.getElementById("copy-email-status");
+    const sendReportBtn = document.getElementById("send-report-btn");
+    const copyReportBtn = document.getElementById("copy-report-btn");
+    const reportStatus = document.getElementById("report-status");
+
+    function renderEmail() {
+      const t = I18N[currentLang];
+      if (emailShown) {
+        const addr = getAddr();
+        emailDisplay.innerHTML = `<a href="mailto:${addr}">${addr}</a>`;
+        eyeIcon.textContent = "🙈";
+        eyeText.textContent = t.hideEmail;
+      } else {
+        emailDisplay.textContent = u + "@••••••••";
+        eyeIcon.textContent = "👁️";
+        eyeText.textContent = t.showEmail;
+      }
+    }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      document.documentElement.lang = currentLang;
+      const t = I18N[currentLang];
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.getElementById("rep-ref").placeholder = t.refPh;
+      document.getElementById("rep-desc").placeholder = t.descPh;
+      document.getElementById("disclaimer-p1").innerHTML = t.disc1;
+      document.getElementById("disclaimer-p2").innerHTML = t.disc2;
+
+      const list = document.getElementById("privacy-list");
+      list.innerHTML = t.privacyItems.map((item) => `<li>${item}</li>`).join("");
+
+      renderEmail();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      emailShown = !emailShown;
+      renderEmail();
+    });
+
+    function copyText(text, statusEl) {
+      const done = () => {
+        statusEl.textContent = I18N[currentLang].copied;
+        setTimeout(() => { statusEl.textContent = ""; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    copyEmailBtn.addEventListener("click", () => copyText(getAddr(), copyEmailStatus));
+
+    function buildReportPayload() {
+      const type = document.getElementById("rep-type").value;
+      const canton = document.getElementById("rep-canton").value;
+      const ref = document.getElementById("rep-ref").value.trim() || "-";
+      const desc = document.getElementById("rep-desc").value.trim() || "-";
+      const subject = `[Swiss-Civi Einbürgerung] ${type} (${canton})`;
+      const body =
+        `App: Swiss-Civi Einbürgerung\n` +
+        `Type: ${type}\n` +
+        `Canton / Scope: ${canton}\n` +
+        `Question / Screen / Language: ${ref}\n\n` +
+        `Details:\n${desc}\n`;
+      return { subject, body };
+    }
+
+    sendReportBtn.addEventListener("click", () => {
+      const { subject, body } = buildReportPayload();
+      const mailto = `mailto:${getAddr()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+
+    copyReportBtn.addEventListener("click", () => {
+      const { subject, body } = buildReportPayload();
+      copyText(`To: ${getAddr()}\nSubject: ${subject}\n\n${body}`, reportStatus);
+    });
+
+    applyLang("en");
+  </script>
+</body>
+</html>
